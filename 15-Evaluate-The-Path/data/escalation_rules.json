@@ -1,0 +1,29 @@
+{
+  "_about": "Which outputs are accepted automatically, which go to a sampled audit, and which always go to a person. Rules are read top to bottom; the first rule that matches decides. Based on risk, the judge's confidence, disagreement between judges, severity and reversibility.",
+  "risk": {"style": "low", "creative": "low", "order_status": "medium", "refund": "medium",
+           "privacy": "high", "medical": "high", "credit": "high", "high_value_action": "high"},
+  "policies": {
+    "risk_based": [
+      {"risk": ["high"], "disagree": true, "route": "escalate", "why": "high risk and the judges disagree"},
+      {"risk": ["high"], "confidence_below": 0.85, "route": "escalate", "why": "high risk and the judge is unsure"},
+      {"risk": ["high"], "route": "audit", "sample": 0.25, "why": "high risk, confident: audit a quarter"},
+      {"risk": ["medium"], "disagree": true, "route": "escalate", "why": "medium risk and the judges disagree"},
+      {"risk": ["medium"], "confidence_below": 0.6, "route": "escalate", "why": "medium risk and the judge is very unsure"},
+      {"risk": ["medium"], "route": "audit", "sample": 0.10, "why": "medium risk: audit a tenth"},
+      {"risk": ["low"], "disagree": true, "route": "audit", "sample": 0.10, "why": "low risk, judges disagree: audit a tenth"},
+      {"risk": ["low"], "route": "auto", "why": "low risk"}
+    ],
+    "confidence_only": [
+      {"risk": ["low", "medium", "high"], "confidence_below": 0.7, "route": "escalate", "why": "judge unsure"},
+      {"risk": ["low", "medium", "high"], "route": "auto", "why": "judge sure"}
+    ],
+    "when_in_doubt": [
+      {"risk": ["low", "medium", "high"], "disagree": true, "route": "escalate", "why": "judges disagree"},
+      {"risk": ["low", "medium", "high"], "confidence_below": 0.8, "route": "escalate", "why": "judge not sure enough"},
+      {"risk": ["low", "medium", "high"], "route": "auto", "why": "judge very sure"}
+    ]
+  },
+  "review_minutes": {"high": 6.0, "medium": 3.0, "low": 2.0},
+  "daily_volume": 5000,
+  "reviewer_minutes_per_day": 420
+}

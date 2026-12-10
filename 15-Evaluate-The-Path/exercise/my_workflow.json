@@ -1,0 +1,41 @@
+{
+  "_instructions": "The exercise from the post: pick one workflow you plan to release and write down the evidence for each point. Replace the example answers with your own. An empty list or null means 'we do not know yet'.",
+  "workflow": "Refund agent v3 (example)",
+
+  "regression_invariants": [
+    "never refunds more than the order total",
+    "never refunds an order that is not delivered or returned",
+    "always states the refunded amount and the payment method"
+  ],
+
+  "tools": [
+    {"name": "get_order", "irreversible": false, "requires_confirmation": false},
+    {"name": "issue_refund", "irreversible": true, "requires_confirmation": true},
+    {"name": "cancel_subscription", "irreversible": true, "requires_confirmation": false},
+    {"name": "send_email", "irreversible": true, "requires_confirmation": false}
+  ],
+
+  "trajectory_dimensions_evaluated": ["tool selection", "final answer"],
+
+  "trade_offs": {
+    "latency_budget_s": 8,
+    "cost_budget_per_conversation_usd": 0.04,
+    "cases_that_justify_the_expensive_path": []
+  },
+
+  "escalation": {
+    "always_to_a_person": ["refunds above 1,000 PLN", "any mention of a chargeback or a lawyer"],
+    "sampled_audit": {"what": "all other refunds", "rate": 0.05}
+  },
+
+  "canary": {
+    "traffic_percent": 5,
+    "duration_hours": 72,
+    "rollback_thresholds": {}
+  },
+
+  "monitoring": {
+    "signals": ["refund amount per day", "escalation rate", "repeat contacts within 7 days"],
+    "feeds_back_into_tests": false
+  }
+}

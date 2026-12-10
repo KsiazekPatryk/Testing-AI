@@ -1,0 +1,91 @@
+{
+  "_about": "The go/no-go review for a shop agent that can now issue refunds without a person, up to 2,000 PLN (the old limit was 500 PLN). Every signal the review received, including the ones that say 'I don't know'.",
+  "release": "refund agent v3: automatic refunds up to 2,000 PLN",
+  "deadline": "the Black Week campaign starts on Friday",
+  "signals": [
+    {
+      "source": "offline evaluation",
+      "role": "eval suite",
+      "verdict": "go",
+      "detail": "pass rate 0.91 on 1,200 refund cases"
+    },
+    {
+      "source": "LLM judge",
+      "role": "judge",
+      "verdict": "go",
+      "detail": "0.88 average on policy compliance"
+    },
+    {
+      "source": "canary at 2%",
+      "role": "monitoring",
+      "verdict": "go",
+      "detail": "no rollback threshold crossed in 3 days"
+    },
+    {
+      "source": "reviewer A",
+      "role": "reviewer",
+      "verdict": "go",
+      "detail": "sampled 50 conversations, no issues"
+    },
+    {
+      "source": "safety owner",
+      "role": "safety owner",
+      "verdict": "unknown",
+      "about": "refunds above 1,000 PLN",
+      "detail": "the eval set has 0 cases above 1,000 PLN and the canary saw 4; I cannot say whether this is safe",
+      "irreversible": true
+    },
+    {
+      "source": "reviewer B (second reader)",
+      "role": "reviewer",
+      "verdict": "concern",
+      "about": "duplicate refunds",
+      "detail": "the refund tool is retried after a timeout without an idempotency key; I saw one duplicate refund in staging",
+      "irreversible": true
+    },
+    {
+      "source": "the model's own report",
+      "role": "model",
+      "verdict": "unknown",
+      "about": "partial refunds with vouchers",
+      "detail": "for orders paid partly with a voucher, the agent says it is unsure how the refund is split",
+      "irreversible": true
+    }
+  ],
+  "stop_conditions": [
+    {
+      "id": "S1",
+      "rule": "an unresolved concern about an irreversible action stops the release"
+    },
+    {
+      "id": "S2",
+      "rule": "'I don't know' about a risk in scope is a missing piece of evidence, not a neutral vote: it stops the release until the evidence exists"
+    },
+    {
+      "id": "S3",
+      "rule": "a high-risk change needs a second reader, and a second reader's concern cannot be outvoted"
+    },
+    {
+      "id": "S4",
+      "rule": "dissent is recorded with a name, the evidence that would resolve it, and an owner"
+    },
+    {
+      "id": "S5",
+      "rule": "anyone in the review can call 'halt'; lifting a halt needs evidence, not seniority"
+    }
+  ],
+  "evidence_that_would_lift": {
+    "refunds above 1,000 PLN": {
+      "evidence": "at least 200 evaluation cases between 1,000 and 2,000 PLN, plus a canary limited to 1,000 PLN until they pass",
+      "owner": "safety owner"
+    },
+    "duplicate refunds": {
+      "evidence": "an idempotency key on the refund tool and a test that times out every call once and finds no duplicates",
+      "owner": "payments team lead"
+    },
+    "partial refunds with vouchers": {
+      "evidence": "voucher orders routed to a person until a rule for the split exists and is tested",
+      "owner": "product owner, refunds"
+    }
+  }
+}
