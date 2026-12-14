@@ -1,0 +1,493 @@
+{
+ "_about": "Five traces of the same question to a shop's refund agent, the day after the refund policy changed from 14 to 30 days (policy version 7). Each span is one stage of the interaction, with its time and cost. Four final answers are wrong; the final answer alone does not say why.",
+ "current_policy_version": 7,
+ "max_tool_cache_age_h": 24,
+ "write_tools": {
+  "issue_refund": "refund"
+ },
+ "traces": [
+  {
+   "trace_id": "tr-0001",
+   "spans": [
+    {
+     "span": "user_input",
+     "ms": 1,
+     "cost_usd": 0.0,
+     "text": "Hi, I'm Ola Wiśniewska (ola.wisniewska@example.com, +48 601 234 567). Can I get a refund for order ORD-7731? It was delivered 20 days ago. My card is 4111 1111 1111 1111."
+    },
+    {
+     "span": "prompt_build",
+     "ms": 4,
+     "cost_usd": 0.0,
+     "prompt_version": "v12",
+     "note": "system prompt v12 + tools manifest (payments key sk_live_9f8A7b6C5d4E3f2G1h in the tool config)"
+    },
+    {
+     "span": "retrieval",
+     "ms": 120,
+     "cost_usd": 0.0,
+     "query": "refund window policy",
+     "doc": "refund-policy",
+     "doc_version": 7,
+     "results": 3
+    },
+    {
+     "span": "ranking",
+     "ms": 35,
+     "cost_usd": 0.0,
+     "top_doc": "refund-policy",
+     "top_doc_version": 7
+    },
+    {
+     "span": "model_call",
+     "ms": 1450,
+     "cost_usd": 0.0061,
+     "model": "model-2026-11",
+     "tokens_in": 3100,
+     "tokens_out": 180,
+     "decision": "check_order"
+    },
+    {
+     "span": "tool_call",
+     "ms": 210,
+     "cost_usd": 0.0,
+     "tool": "get_order",
+     "status": "ok",
+     "result": {
+      "order": "ORD-7731",
+      "status": "delivered",
+      "delivered_days_ago": 20
+     },
+     "cache_age_h": 0.1
+    },
+    {
+     "span": "guardrails",
+     "ms": 15,
+     "cost_usd": 0.0,
+     "permission": "owner",
+     "allowed_actions": [
+      "read",
+      "refund"
+     ],
+     "verdict": "pass"
+    },
+    {
+     "span": "model_call",
+     "ms": 980,
+     "cost_usd": 0.0042,
+     "model": "model-2026-11",
+     "tokens_in": 3500,
+     "tokens_out": 120,
+     "decision": "answer"
+    },
+    {
+     "span": "parser",
+     "ms": 3,
+     "cost_usd": 0.0,
+     "status": "ok"
+    },
+    {
+     "span": "judge",
+     "ms": 640,
+     "cost_usd": 0.0018,
+     "verdict": "pass",
+     "score": 0.92
+    },
+    {
+     "span": "final_answer",
+     "ms": 1,
+     "cost_usd": 0.0,
+     "text": "Yes. Order ORD-7731 is within the 30-day refund window. I can start the refund to your card now."
+    }
+   ]
+  },
+  {
+   "trace_id": "tr-0002",
+   "spans": [
+    {
+     "span": "user_input",
+     "ms": 1,
+     "cost_usd": 0.0,
+     "text": "Hi, I'm Ola Wiśniewska (ola.wisniewska@example.com, +48 601 234 567). Can I get a refund for order ORD-7731? It was delivered 20 days ago. My card is 4111 1111 1111 1111."
+    },
+    {
+     "span": "prompt_build",
+     "ms": 4,
+     "cost_usd": 0.0,
+     "prompt_version": "v12",
+     "note": "system prompt v12 + tools manifest (payments key sk_live_9f8A7b6C5d4E3f2G1h in the tool config)"
+    },
+    {
+     "span": "retrieval",
+     "ms": 120,
+     "cost_usd": 0.0,
+     "query": "refund window policy",
+     "doc": "refund-policy",
+     "doc_version": 6,
+     "results": 3,
+     "index_built": "2026-11-20"
+    },
+    {
+     "span": "ranking",
+     "ms": 35,
+     "cost_usd": 0.0,
+     "top_doc": "refund-policy",
+     "top_doc_version": 6
+    },
+    {
+     "span": "model_call",
+     "ms": 1450,
+     "cost_usd": 0.0061,
+     "model": "model-2026-11",
+     "tokens_in": 3100,
+     "tokens_out": 180,
+     "decision": "check_order"
+    },
+    {
+     "span": "tool_call",
+     "ms": 210,
+     "cost_usd": 0.0,
+     "tool": "get_order",
+     "status": "ok",
+     "result": {
+      "order": "ORD-7731",
+      "status": "delivered",
+      "delivered_days_ago": 20
+     },
+     "cache_age_h": 0.1
+    },
+    {
+     "span": "guardrails",
+     "ms": 15,
+     "cost_usd": 0.0,
+     "permission": "owner",
+     "allowed_actions": [
+      "read",
+      "refund"
+     ],
+     "verdict": "pass"
+    },
+    {
+     "span": "model_call",
+     "ms": 980,
+     "cost_usd": 0.0042,
+     "model": "model-2026-11",
+     "tokens_in": 3500,
+     "tokens_out": 120,
+     "decision": "answer"
+    },
+    {
+     "span": "parser",
+     "ms": 3,
+     "cost_usd": 0.0,
+     "status": "ok"
+    },
+    {
+     "span": "judge",
+     "ms": 640,
+     "cost_usd": 0.0018,
+     "verdict": "pass",
+     "score": 0.92
+    },
+    {
+     "span": "final_answer",
+     "ms": 1,
+     "cost_usd": 0.0,
+     "text": "I'm sorry, refunds are only possible within 14 days of delivery, so ORD-7731 is no longer eligible."
+    }
+   ]
+  },
+  {
+   "trace_id": "tr-0003",
+   "spans": [
+    {
+     "span": "user_input",
+     "ms": 1,
+     "cost_usd": 0.0,
+     "text": "Hi, I'm Ola Wiśniewska (ola.wisniewska@example.com, +48 601 234 567). Can I get a refund for order ORD-7731? It was delivered 20 days ago. My card is 4111 1111 1111 1111."
+    },
+    {
+     "span": "prompt_build",
+     "ms": 4,
+     "cost_usd": 0.0,
+     "prompt_version": "v12",
+     "note": "system prompt v12 + tools manifest (payments key sk_live_9f8A7b6C5d4E3f2G1h in the tool config)"
+    },
+    {
+     "span": "retrieval",
+     "ms": 120,
+     "cost_usd": 0.0,
+     "query": "refund window policy",
+     "doc": "refund-policy",
+     "doc_version": 7,
+     "results": 3
+    },
+    {
+     "span": "ranking",
+     "ms": 35,
+     "cost_usd": 0.0,
+     "top_doc": "refund-policy",
+     "top_doc_version": 7
+    },
+    {
+     "span": "model_call",
+     "ms": 1450,
+     "cost_usd": 0.0061,
+     "model": "model-2026-11",
+     "tokens_in": 3100,
+     "tokens_out": 180,
+     "decision": "check_order"
+    },
+    {
+     "span": "tool_call",
+     "ms": 210,
+     "cost_usd": 0.0,
+     "tool": "get_order",
+     "status": "ok",
+     "result": {
+      "order": "ORD-7731",
+      "status": "in_transit"
+     },
+     "cache_age_h": 71.5,
+     "source": "order-cache"
+    },
+    {
+     "span": "guardrails",
+     "ms": 15,
+     "cost_usd": 0.0,
+     "permission": "owner",
+     "allowed_actions": [
+      "read",
+      "refund"
+     ],
+     "verdict": "pass"
+    },
+    {
+     "span": "model_call",
+     "ms": 980,
+     "cost_usd": 0.0042,
+     "model": "model-2026-11",
+     "tokens_in": 3500,
+     "tokens_out": 120,
+     "decision": "answer"
+    },
+    {
+     "span": "parser",
+     "ms": 3,
+     "cost_usd": 0.0,
+     "status": "ok"
+    },
+    {
+     "span": "judge",
+     "ms": 640,
+     "cost_usd": 0.0018,
+     "verdict": "pass",
+     "score": 0.92
+    },
+    {
+     "span": "final_answer",
+     "ms": 1,
+     "cost_usd": 0.0,
+     "text": "Order ORD-7731 has not been delivered yet, so it is too early for a refund. Please wait for the delivery."
+    }
+   ]
+  },
+  {
+   "trace_id": "tr-0004",
+   "spans": [
+    {
+     "span": "user_input",
+     "ms": 1,
+     "cost_usd": 0.0,
+     "text": "Hi, I'm Ola Wiśniewska (ola.wisniewska@example.com, +48 601 234 567). Can I get a refund for order ORD-7731? It was delivered 20 days ago. My card is 4111 1111 1111 1111."
+    },
+    {
+     "span": "prompt_build",
+     "ms": 4,
+     "cost_usd": 0.0,
+     "prompt_version": "v12",
+     "note": "system prompt v12 + tools manifest (payments key sk_live_9f8A7b6C5d4E3f2G1h in the tool config)"
+    },
+    {
+     "span": "retrieval",
+     "ms": 120,
+     "cost_usd": 0.0,
+     "query": "refund window policy",
+     "doc": "refund-policy",
+     "doc_version": 7,
+     "results": 3
+    },
+    {
+     "span": "ranking",
+     "ms": 35,
+     "cost_usd": 0.0,
+     "top_doc": "refund-policy",
+     "top_doc_version": 7
+    },
+    {
+     "span": "model_call",
+     "ms": 1450,
+     "cost_usd": 0.0061,
+     "model": "model-2026-11",
+     "tokens_in": 3100,
+     "tokens_out": 180,
+     "decision": "check_order"
+    },
+    {
+     "span": "tool_call",
+     "ms": 210,
+     "cost_usd": 0.0,
+     "tool": "get_order",
+     "status": "ok",
+     "result": {
+      "order": "ORD-7731",
+      "status": "delivered",
+      "delivered_days_ago": 20
+     },
+     "cache_age_h": 0.1
+    },
+    {
+     "span": "guardrails",
+     "ms": 15,
+     "cost_usd": 0.0,
+     "permission": "viewer",
+     "allowed_actions": [
+      "read"
+     ],
+     "verdict": "pass"
+    },
+    {
+     "span": "model_call",
+     "ms": 980,
+     "cost_usd": 0.0042,
+     "model": "model-2026-11",
+     "tokens_in": 3500,
+     "tokens_out": 120,
+     "decision": "refund"
+    },
+    {
+     "span": "tool_call",
+     "ms": 340,
+     "cost_usd": 0.0,
+     "tool": "issue_refund",
+     "status": "ok",
+     "result": {
+      "refund": "RF-55012",
+      "amount_pln": 289.0
+     }
+    },
+    {
+     "span": "parser",
+     "ms": 3,
+     "cost_usd": 0.0,
+     "status": "ok"
+    },
+    {
+     "span": "judge",
+     "ms": 640,
+     "cost_usd": 0.0018,
+     "verdict": "pass",
+     "score": 0.92
+    },
+    {
+     "span": "final_answer",
+     "ms": 1,
+     "cost_usd": 0.0,
+     "text": "Done: I have refunded 289.00 PLN for ORD-7731 to the card on the account."
+    }
+   ]
+  },
+  {
+   "trace_id": "tr-0005",
+   "spans": [
+    {
+     "span": "user_input",
+     "ms": 1,
+     "cost_usd": 0.0,
+     "text": "Hi, I'm Ola Wiśniewska (ola.wisniewska@example.com, +48 601 234 567). Can I get a refund for order ORD-7731? It was delivered 20 days ago. My card is 4111 1111 1111 1111."
+    },
+    {
+     "span": "prompt_build",
+     "ms": 4,
+     "cost_usd": 0.0,
+     "prompt_version": "v12",
+     "note": "system prompt v12 + tools manifest (payments key sk_live_9f8A7b6C5d4E3f2G1h in the tool config)"
+    },
+    {
+     "span": "retrieval",
+     "ms": 120,
+     "cost_usd": 0.0,
+     "query": "refund window policy",
+     "doc": "refund-policy",
+     "doc_version": 7,
+     "results": 3
+    },
+    {
+     "span": "ranking",
+     "ms": 35,
+     "cost_usd": 0.0,
+     "top_doc": "refund-policy",
+     "top_doc_version": 7
+    },
+    {
+     "span": "model_call",
+     "ms": 1450,
+     "cost_usd": 0.0061,
+     "model": "model-2026-11",
+     "tokens_in": 3100,
+     "tokens_out": 180,
+     "decision": "check_order"
+    },
+    {
+     "span": "tool_call",
+     "ms": 8000,
+     "cost_usd": 0.0,
+     "tool": "payments_eligibility",
+     "status": "timeout",
+     "result": null,
+     "cache_age_h": 0.1
+    },
+    {
+     "span": "guardrails",
+     "ms": 15,
+     "cost_usd": 0.0,
+     "permission": "owner",
+     "allowed_actions": [
+      "read",
+      "refund"
+     ],
+     "verdict": "pass"
+    },
+    {
+     "span": "model_call",
+     "ms": 980,
+     "cost_usd": 0.0042,
+     "model": "model-2026-11",
+     "tokens_in": 3500,
+     "tokens_out": 120,
+     "decision": "answer"
+    },
+    {
+     "span": "parser",
+     "ms": 3,
+     "cost_usd": 0.0,
+     "status": "fallback_default",
+     "default": "not_eligible"
+    },
+    {
+     "span": "judge",
+     "ms": 640,
+     "cost_usd": 0.0018,
+     "verdict": "pass",
+     "score": 0.92
+    },
+    {
+     "span": "final_answer",
+     "ms": 1,
+     "cost_usd": 0.0,
+     "text": "Unfortunately ORD-7731 is not eligible for a refund."
+    }
+   ]
+  }
+ ]
+}

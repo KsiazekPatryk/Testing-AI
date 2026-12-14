@@ -1,0 +1,14 @@
+{
+  "_about": "Who watches which signal, and what happened to the alerts in the two weeks after the release. Somebody has to watch the monitors: failures often go unnoticed because everyone assumes someone else is watching.",
+  "signals": {
+    "regenerations":       {"owner": "assistant quality team", "runbook": "runbooks/regenerations.md", "alert_if_sd_above": 3},
+    "undo_or_cancel":      {"owner": "assistant quality team", "runbook": "runbooks/undo.md", "alert_if_sd_above": 3},
+    "repeated_prompts":    {"owner": null, "runbook": null, "alert_if_sd_above": 3},
+    "avg_turns":           {"owner": "conversation design", "runbook": null, "alert_if_sd_above": 3},
+    "escalations":         {"owner": "support operations", "runbook": "runbooks/escalations.md", "alert_if_sd_above": 3},
+    "abandoned_flows":     {"owner": "product analytics", "runbook": null, "alert_if_sd_above": 3},
+    "same_question_twice": {"owner": null, "runbook": null, "alert_if_sd_above": 3},
+    "http_5xx_rate":       {"owner": "platform on-call", "runbook": "runbooks/5xx.md", "alert_if_sd_above": 3}
+  },
+  "alert_channel": "#assistant-alerts (412 members)"
+}

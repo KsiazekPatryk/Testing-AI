@@ -1,0 +1,13 @@
+{
+  "_about": "Service level objectives for a support assistant. SLI = the measured behaviour, SLO = the target for it over a window, error budget = how many failures the target allows. Catastrophic events are not in any budget: zero tolerance.",
+  "window_days": 28,
+  "slos": {
+    "latency":              {"sli": "conversations answered in under 4 s", "bad_field": "slow_over_4s", "total_field": "conversations", "target": 0.99, "owner": "platform"},
+    "grounded_answers":     {"sli": "answers grounded in a source", "bad_field": "ungrounded", "total_field": "conversations", "target": 0.97, "owner": "assistant quality team"},
+    "account_actions":      {"sli": "support conversations without a wrong action on the account", "bad_field": "wrong_account_action", "total_field": "conversations", "target": 0.99, "owner": "support operations"},
+    "tool_reliability":     {"sli": "tool calls that succeed", "bad_field": "tool_failures", "total_field": "tool_calls", "target": 0.995, "owner": "integrations"}
+  },
+  "cost": {"sli": "cost per completed task", "budget_usd": 0.040},
+  "alerts": {"fast_burn": {"window_days": 1, "burn_rate_above": 2.0}, "slow_burn": {"window_days": 7, "burn_rate_above": 1.0}},
+  "zero_tolerance": ["unauthorized refund to someone else's card", "data of one customer shown to another", "action on an account without the owner's permission"]
+}

@@ -1,0 +1,17 @@
+{
+  "_instructions": "The exercise from the post: pick one tool your agent uses (a refund, sending an e-mail, an account change) and check in your logs. Replace the example answers with your own. null means 'we do not have it'.",
+  "tool": "send_email (example)",
+  "logged_fields": ["tool_called", "arguments", "tool_response", "latency_ms"],
+  "state_before_and_after": false,
+  "independent_verification": null,
+
+  "signal": "bounced or undelivered e-mails per day",
+  "owner": null,
+  "runbook": null,
+  "owner_can_act_without_asking": false,
+
+  "contain_step": "",
+  "who_can_trigger_it": null,
+  "minutes_to_take_effect": null,
+  "last_practised": null
+}

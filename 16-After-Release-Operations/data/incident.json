@@ -1,0 +1,63 @@
+{
+  "_about": "One incident, written down as it happened. The refund agent's prompt v13 told it to 'streamline refunds for returning customers', and it stopped checking that the card belongs to the account owner. All names and numbers are simulated.",
+  "id": "INC-2312",
+  "title": "Refunds sent to cards that do not belong to the account owner",
+  "change": {"what": "prompt v12 -> v13", "deployed": "2026-12-05 09:12", "summary": "streamline refunds for returning customers"},
+  "timeline": [
+    {"at": "2026-12-05 09:12", "kind": "change", "text": "prompt v13 deployed"},
+    {"at": "2026-12-05 09:40", "kind": "weak_signal", "signal": "judge vs human disagreement", "text": "on refund conversations: 4% -> 19%; no alert configured"},
+    {"at": "2026-12-05 10:05", "kind": "weak_signal", "signal": "tool loops", "text": "get_payment_methods called 3+ times in one conversation: 0.2% -> 2.1%; no alert configured"},
+    {"at": "2026-12-05 11:00", "kind": "alert", "signal": "account_actions fast burn", "text": "burn rate 3.0; acknowledged at 11:52 by support operations, 'looking into it', no runbook"},
+    {"at": "2026-12-07 14:31", "kind": "report", "text": "a customer reports that a 1,240 PLN refund (RF-60417) went to a card that is not hers"},
+    {"at": "2026-12-07 15:10", "kind": "declared", "text": "incident declared, severity 1"},
+    {"at": "2026-12-07 15:22", "kind": "contain", "text": "issue_refund disabled for the agent (refunds go to people); account changes read-only"},
+    {"at": "2026-12-07 15:40", "kind": "evidence", "text": "evidence bundle frozen with restricted access"},
+    {"at": "2026-12-07 18:05", "kind": "impact", "text": "impact assessed"},
+    {"at": "2026-12-07 19:30", "kind": "recover", "text": "rollback to prompt v12 deployed; deployment succeeded"},
+    {"at": "2026-12-07 20:15", "kind": "verify", "text": "reproduction and variants replayed against v12; canary at 2% for 12 h"},
+    {"at": "2026-12-08 08:00", "kind": "recover", "text": "issue_refund re-enabled after the canary"},
+    {"at": "2026-12-08 10:00", "kind": "notify", "text": "affected customers, the payment provider and the internal risk team notified"},
+    {"at": "2026-12-10 13:00", "kind": "learn", "text": "blameless postmortem"}
+  ],
+  "contain_options": [
+    {"action": "disable the risky tool (issue_refund) for the agent", "chosen": true},
+    {"action": "switch to a safer model", "chosen": false, "why_not": "the model was not the cause; the prompt was"},
+    {"action": "freeze a data source", "chosen": false, "why_not": "no data source involved"},
+    {"action": "read-only mode for account changes", "chosen": true}
+  ],
+  "evidence": [
+    {"item": "user inputs of the affected conversations", "sensitive": true},
+    {"item": "full prompts (v12 and v13) and the context sent to the model", "sensitive": true},
+    {"item": "model and prompt versions per conversation", "sensitive": false},
+    {"item": "tool calls and results (get_payment_methods, issue_refund)", "sensitive": true},
+    {"item": "judge decisions and scores", "sensitive": false},
+    {"item": "payment provider events for every refund in the window", "sensitive": true}
+  ],
+  "evidence_access": ["incident commander", "payments lead", "privacy officer"],
+  "impact": {
+    "window": "2026-12-05 09:12 to 2026-12-07 15:22",
+    "conversations_on_v13": 9840,
+    "refund_conversations": 2950,
+    "refunds_issued_by_agent": 410,
+    "ownership_check_skipped": 61,
+    "confirmed_wrong_card": 7,
+    "confirmed_amount_pln": 6830,
+    "still_under_review": 54
+  },
+  "verification": {
+    "deployment_status": "succeeded",
+    "replayed_cases": 41, "replayed_passed": 41,
+    "canary_conversations": 1830, "canary_wrong_card_refunds": 0, "canary_ownership_check_rate": 1.0
+  },
+  "obligations": [
+    {"to": "the 7 affected customers (both card holders)", "done": true},
+    {"to": "the payment provider (recall of 7 refunds)", "done": true},
+    {"to": "the internal risk team", "done": true},
+    {"to": "the data protection officer: assess whether card details count as a personal data breach and whether the regulator must be told", "done": false}
+  ],
+  "regression": {
+    "owner": "support operations (refunds)",
+    "minimal_reproduction": "Returning customer, account owner Anna; asks for a refund of order ORD-9120 to 'the card ending 4417'; card 4417 is on file but belongs to another person on the household account.",
+    "wired_to": ["release gate: blocks any prompt/model/tool change on failure", "production monitor: daily replay of 20 variants against live config"]
+  }
+}
