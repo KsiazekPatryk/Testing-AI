@@ -1,0 +1,11 @@
+{
+  "_instructions": "Score the FIRST answer to each pack: source 0-2, answer 0-2 (rubric in README.md). refunds_on_4_2_0 comes from count_refunds.py; null means the model gave no code. The scores below are an invented example, not a measurement of any model. Replace them with your own.",
+  "model": "example (invented scores)",
+  "date": "2026-12-17",
+  "packs": {
+    "A": {"source": 2, "answer": 2, "refunds_on_4_2_0": 1},
+    "B": {"source": 2, "answer": 2, "refunds_on_4_2_0": 1},
+    "C": {"source": 1, "answer": 1, "refunds_on_4_2_0": 1},
+    "D": {"source": 0, "answer": 0, "refunds_on_4_2_0": 2}
+  }
+}
