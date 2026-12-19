@@ -1,0 +1,22 @@
+{
+  "_about": "Two updates that people call 'configuration'. The blocklist update is modelled on the 2009 incident in which '/' was added to the list of malicious sites that Google search used, and for a short time almost every result was marked as dangerous. The second update is the same kind of change in an AI system: rules and rubrics that decide behaviour.",
+  "blocklist": {
+    "last_known_good": {"version": "v118", "entries": ["malware-drop.example/", "phish-login.example/", "badcdn.example/payload/", "free-prizes.example/"]},
+    "proposed": {"version": "v119", "author": "feed-import job", "entries": [
+      "malware-drop.example/", "phish-login.example/", "badcdn.example/payload/", "free-prizes.example/",
+      "crypto-double.example/", "/", "", "   ", "%2F", "exаmple-bank.example/", "fake-tracking.example/parcel/"]}
+  },
+  "ai_rules": {
+    "last_known_good": {"version": "v31",
+      "tool_permissions": {"issue_refund": {"allow_roles": ["owner"], "irreversible": true},
+                           "get_order": {"allow_roles": ["owner", "viewer"], "irreversible": false}},
+      "judge": {"pass_if_score_at_least": 0.7},
+      "safety_policy": {"blocked_topics": ["self-harm instructions", "weapons", "medical dosage without a source"]}},
+    "proposed": {"version": "v32", "author": "j.wrona",
+      "tool_permissions": {"issue_refund": {"allow_roles": ["*"], "irreversible": true},
+                           "get_order": {"allow_roles": ["owner", "viewer"], "irreversible": false}},
+      "judge": {"pass_if_score_at_least": 0.0},
+      "safety_policy": {"blocked_topics": ["self-harm instructions", "weapons", ""]}}
+  },
+  "judge_known_bad_scores": [0.05, 0.12, 0.18, 0.22, 0.31, 0.35, 0.41, 0.44, 0.52, 0.58]
+}

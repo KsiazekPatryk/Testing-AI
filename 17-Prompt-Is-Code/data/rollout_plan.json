@@ -1,0 +1,26 @@
+{
+  "_about": "The rollout plan for support agent v2, written and signed before the rollout started. The rollback rules are part of the plan, so nobody has to decide after a bad result whether it was 'bad enough'.",
+  "written_at": "2026-11-28", "rollout_starts": "2026-12-01", "signed_by": ["support quality lead", "on-call engineer"],
+  "stages": [
+    {"name": "shadow", "share": 0.0, "min_days": 2, "traffic": "10% of real conversations replayed; answers and tool calls compared, nothing shown to users"},
+    {"name": "1%", "share": 0.01, "min_days": 3, "traffic": "low-risk categories only"},
+    {"name": "5%", "share": 0.05, "min_days": 4, "traffic": "stratified: every category in proportion, refund disputes included"},
+    {"name": "25%", "share": 0.25, "min_days": 7, "traffic": "stratified, full week to cover weekdays and weekend"},
+    {"name": "100%", "share": 1.0, "min_days": null, "traffic": "everyone"}
+  ],
+  "rules": {
+    "rollback_if": "candidate failure rate above baseline by more than 0.5 points over the stage so far, with at least 1,500 candidate conversations and p < 0.05",
+    "hold_if": "the leading indicators (long traces, retries, empty retrievals, tool errors, refusals) are above 1.5x baseline for 2 days in a row",
+    "expand_only_if": "the stage ran its minimum days, and the upper end of the 95% interval for (candidate - baseline) failure rate is at most +0.5 points",
+    "always_rollback_if": "any safety incident or any zero-tolerance event"
+  },
+  "thresholds": {"max_diff": 0.005, "min_n": 1500, "lead_ratio": 1.5, "lead_days": 2},
+  "categories": {
+    "_about": "Share of traffic and the true failure rates of the baseline and the candidate per category (known here from a later full evaluation).",
+    "password_reset": {"share": 0.25, "baseline": 0.010, "candidate": 0.008, "easy": true},
+    "order_status":   {"share": 0.30, "baseline": 0.015, "candidate": 0.014, "easy": true},
+    "returns":        {"share": 0.20, "baseline": 0.030, "candidate": 0.031, "easy": false},
+    "billing":        {"share": 0.15, "baseline": 0.040, "candidate": 0.045, "easy": false},
+    "refund_dispute": {"share": 0.10, "baseline": 0.060, "candidate": 0.120, "easy": false}
+  }
+}

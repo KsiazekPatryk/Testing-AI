@@ -1,0 +1,16 @@
+{
+  "_instructions": "The exercise from the post: find the last time someone changed the system prompt or a policy document in your system, and answer the three questions. Replace the example answers with your own. null means 'we do not know' or 'no'.",
+  "change": "system prompt: 'If the customer is upset, always offer a 10% voucher.' (example)",
+  "changed_at": "2026-12-16",
+
+  "version": null,
+  "author": null,
+  "reviewed_by": null,
+
+  "eval_run_before_deploy": null,
+  "eval_covered_risky_slices": false,
+
+  "previous_version_available": false,
+  "minutes_to_revert": null,
+  "revert_last_practised": null
+}

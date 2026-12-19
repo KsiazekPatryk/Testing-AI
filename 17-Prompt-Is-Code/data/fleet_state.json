@@ -1,0 +1,44 @@
+{
+  "_about": "What is actually running, read from every serving path after release r42 was 'deployed everywhere'. Plus the shadow comparison, the rollback plan and the list of safety valves. All names are simulated.",
+  "intended": {"release": "r42", "prompt": "r42", "policy_version": 7, "tool_schema": "r42"},
+  "paths": [
+    {"path": "web-chat/replica-1", "traffic_share": 0.15, "prompt": "r42", "index": "index-main", "tool_schema": "r42"},
+    {"path": "web-chat/replica-2", "traffic_share": 0.15, "prompt": "r42", "index": "index-main", "tool_schema": "r42"},
+    {"path": "web-chat/replica-3", "traffic_share": 0.15, "prompt": "r42", "index": "index-main", "tool_schema": "r42"},
+    {"path": "web-chat/replica-4", "traffic_share": 0.15, "prompt": "r42", "index": "index-main", "tool_schema": "r41"},
+    {"path": "mobile-chat", "traffic_share": 0.20, "prompt": "r42", "index": "index-main", "tool_schema": "r42"},
+    {"path": "email-agent", "traffic_share": 0.12, "prompt": "r40", "index": "index-eu", "tool_schema": "r42"},
+    {"path": "voice-agent", "traffic_share": 0.08, "prompt": "r42", "index": "index-eu", "tool_schema": "r42"}
+  ],
+  "indexes": {"index-main": {"refund-policy": 7}, "index-eu": {"refund-policy": 6}},
+  "canary": {
+    "intended": "5% of accounts, stratified by plan: free 70%, pro 25%, enterprise 5%",
+    "routing": "hash(account_id) mod 100 < 5",
+    "actual_mix": {"free": 0.41, "pro": 0.21, "enterprise": 0.38},
+    "population_mix": {"free": 0.70, "pro": 0.25, "enterprise": 0.05},
+    "why": "enterprise accounts were migrated in one batch and got consecutive ids, which fall in the same hash buckets"
+  },
+  "shadow": {
+    "conversations": 8000,
+    "text_only_comparison": {"answers_equivalent": 0.991},
+    "with_tool_logs": {
+      "baseline_write_attempts": 0.004, "candidate_write_attempts": 0.031,
+      "candidate_writes_suppressed_by_shadow": 0.031,
+      "examples": ["issue_refund called before the eligibility check", "update_address called on a read-only question"]
+    }
+  },
+  "rollback": {
+    "target": "agent:r41",
+    "target_tag_digest_at_release": "sha256:4be1c0",
+    "target_tag_digest_now": "sha256:9d7a22",
+    "pods": 120, "restart_wave": 120, "capacity_headroom_pods": 30,
+    "last_drill": null
+  },
+  "safety_valves": [
+    {"valve": "config validation", "if_it_fails": "a bad list or rule ships", "how_we_would_know": "dangerous-marked rate per stage (config_is_behaviour.py)", "minutes": 15},
+    {"valve": "canary routing", "if_it_fails": "the canary is not the traffic we think", "how_we_would_know": "canary mix vs intended mix, checked at every stage start", "minutes": 5},
+    {"valve": "shadow comparison", "if_it_fails": "harm hides in tool calls", "how_we_would_know": "tool logs and side effects in the comparison", "minutes": null},
+    {"valve": "deployment consistency", "if_it_fails": "an old prompt or index on one path", "how_we_would_know": "a fingerprint per path, compared with the release manifest", "minutes": null},
+    {"valve": "automatic rollback", "if_it_fails": "the rollback itself is the outage", "how_we_would_know": "a rollback drill, on a schedule", "minutes": null}
+  ]
+}

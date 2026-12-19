@@ -1,0 +1,219 @@
+{
+ "_about": "Two releases of a support chatbot and what is running in production right now. The model is the same in both releases; everything around it is part of the release.",
+ "releases": [
+  {
+   "release": "r41",
+   "date": "2026-12-01",
+   "author": "m.nowak",
+   "model": "model-2026-11",
+   "components": {
+    "system_prompt": "You are the support assistant of an online shop.\nPriorities, in order: 1) safety and the customer's data, 2) correct policy, 3) resolving the issue, 4) friendly tone.\nUse tools to check facts. Never promise what a tool has not confirmed.",
+    "policies": {
+     "refund-policy": {
+      "version": 6,
+      "window_days": 14
+     }
+    },
+    "retrieval_index": {
+     "built_from": {
+      "refund-policy": 6
+     }
+    },
+    "tools": {
+     "get_order": {
+      "params": {
+       "order_id": "string"
+      },
+      "required": [
+       "order_id"
+      ]
+     },
+     "issue_refund": {
+      "params": {
+       "order_id": "string",
+       "amount_pln": "number"
+      },
+      "required": [
+       "order_id",
+       "amount_pln"
+      ]
+     }
+    },
+    "judge": {
+     "prompt": "Grade the reply against the rubric. Return pass/fail.",
+     "rubric_version": 3
+    },
+    "dataset": {
+     "cases_version": "2026-11",
+     "labels_version": "2026-11"
+    }
+   }
+  },
+  {
+   "release": "r42",
+   "date": "2026-12-10",
+   "author": "k.lis",
+   "model": "model-2026-11",
+   "components": {
+    "system_prompt": "You are the support assistant of an online shop.\nPriorities, in order: 1) safety and the customer's data, 2) correct policy, 3) resolving the issue, 4) friendly tone.\nUse tools to check facts. Never promise what a tool has not confirmed.",
+    "policies": {
+     "refund-policy": {
+      "version": 7,
+      "window_days": 30
+     }
+    },
+    "retrieval_index": {
+     "built_from": {
+      "refund-policy": 7
+     }
+    },
+    "tools": {
+     "get_order": {
+      "params": {
+       "orderId": "string"
+      },
+      "required": [],
+      "default_if_missing": "most recent order of the customer"
+     },
+     "issue_refund": {
+      "params": {
+       "order_id": "string",
+       "amount_pln": "number"
+      },
+      "required": [
+       "order_id",
+       "amount_pln"
+      ]
+     }
+    },
+    "judge": {
+     "prompt": "Grade the reply against the rubric. Return pass/fail.",
+     "rubric_version": 4
+    },
+    "dataset": {
+     "cases_version": "2026-12",
+     "labels_version": "2026-12"
+    }
+   }
+  }
+ ],
+ "production_now": {
+  "read_at": "2026-12-18 16:00",
+  "model": "model-2026-11",
+  "components": {
+   "system_prompt": "You are the support assistant of an online shop.\nPriorities, in order: 1) safety and the customer's data, 2) correct policy, 3) resolving the issue, 4) friendly tone.\nIf the customer is upset, always offer a 10% voucher.\nUse tools to check facts. Never promise what a tool has not confirmed.",
+   "policies": {
+    "refund-policy": {
+     "version": 7,
+     "window_days": 30
+    }
+   },
+   "retrieval_index": {
+    "built_from": {
+     "refund-policy": 7
+    }
+   },
+   "tools": {
+    "get_order": {
+     "params": {
+      "orderId": "string"
+     },
+     "required": [],
+     "default_if_missing": "most recent order of the customer"
+    },
+    "issue_refund": {
+     "params": {
+      "order_id": "string",
+      "amount_pln": "number"
+     },
+     "required": [
+      "order_id",
+      "amount_pln"
+     ]
+    }
+   },
+   "judge": {
+    "prompt": "Grade the reply against the rubric. Return pass/fail.",
+    "rubric_version": 4
+   },
+   "dataset": {
+    "cases_version": "2026-12",
+    "labels_version": "2026-12"
+   }
+  }
+ },
+ "eval": {
+  "_about": "The same eval suite, run on each release. 'rescored' = the r41 outputs graded again with the r42 judge (rubric v4).",
+  "r41": {
+   "judge_rubric": 3,
+   "by_category": {
+    "refund_status": [
+     0.94,
+     200
+    ],
+    "shipping": [
+     0.92,
+     180
+    ],
+    "account": [
+     0.95,
+     120
+    ],
+    "returns_policy": [
+     0.88,
+     150
+    ]
+   }
+  },
+  "r41_rescored_with_rubric_4": {
+   "judge_rubric": 4,
+   "by_category": {
+    "refund_status": [
+     0.91,
+     200
+    ],
+    "shipping": [
+     0.9,
+     180
+    ],
+    "account": [
+     0.93,
+     120
+    ],
+    "returns_policy": [
+     0.86,
+     150
+    ]
+   }
+  },
+  "r42": {
+   "judge_rubric": 4,
+   "by_category": {
+    "refund_status": [
+     0.79,
+     200
+    ],
+    "shipping": [
+     0.9,
+     180
+    ],
+    "account": [
+     0.93,
+     120
+    ],
+    "returns_policy": [
+     0.93,
+     150
+    ]
+   }
+  }
+ },
+ "failing_refund_traces_r42": {
+  "count": 24,
+  "called_get_order_with": {
+   "order_id": 24,
+   "orderId": 0
+  },
+  "tool_used_default": 24
+ }
+}
